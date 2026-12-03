@@ -1,3 +1,4 @@
+
 # PULSE GLOBAL - ALL IN ONE (BOT + SCHEDULER 6x) - 1 FILE DOANG
 # Upload 1 file ini aja ke Colab / PythonAnywhere, langsung jalan. Tidak butuh file lain!
 # Kalau file pulse_bot_global.py hilang, ini tetap jalan, soalnya bot-nya udah di dalam sini.
@@ -196,6 +197,8 @@ if __name__ == "__main__":
     import sys
     if "--now" in sys.argv:
         jalanin_satu_post()
+        print("SELESAI --now, exit, tidak lanjut while True (biar GitHub Actions tidak nyangkut).")
+        raise SystemExit(0)
     udah = set()
     while True:
         sekarang = datetime.now(WITA)  # pakai WITA, bukan UTC server
