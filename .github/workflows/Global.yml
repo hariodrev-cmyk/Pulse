@@ -1,3 +1,4 @@
+
 name: Pulse Global Bot
 on:
   schedule:
@@ -16,10 +17,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: pip install requests feedparser
+      - run: pip install requests feedparser google-genai
       - name: Run Pulse Global Bot 1x
         env:
           PAGE_ID: ${{ secrets.GLOBAL_PAGE_ID }}
           PAGE_TOKEN: ${{ secrets.GLOBAL_PAGE_TOKEN }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python Pulse-Bot-Global-All-In-One.py --now
+
