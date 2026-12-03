@@ -1,0 +1,25 @@
+name: Best of NBA Bot
+on:
+  schedule:
+    - cron: '30 23 * * *'  # 07:30 WITA
+    - cron: '30 2 * * *'   # 10:30 WITA
+    - cron: '30 4 * * *'   # 12:30 WITA
+    - cron: '30 7 * * *'   # 15:30 WITA
+    - cron: '30 12 * * *'  # 20:30 WITA
+    - cron: '30 14 * * *'  # 22:30 WITA
+  workflow_dispatch:  # biar bisa dites manual, klik Run workflow
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install requests feedparser
+      - name: Run NBA Bot 1x
+        env:
+          PAGE_ID: ${{ secrets.NBA_PAGE_ID }}
+          PAGE_TOKEN: ${{ secrets.NBA_PAGE_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python Pulse-Bot-Nba-All-In-One.py --now
