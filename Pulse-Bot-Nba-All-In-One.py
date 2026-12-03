@@ -1,3 +1,4 @@
+
 # PULSE BOT - BEST OF NBA - ALL IN ONE (BOT + SCHEDULER) - 1 FILE DOANG
 # Upload 1 file ini aja ke PythonAnywhere / Colab, langsung jalan. Tidak butuh file lain!
 # Isi: HASIL NBA terbaru (ESPN Scoreboard, Final doang) + BERITA NBA terbaru (Google News)
@@ -264,6 +265,8 @@ if __name__ == "__main__":
     import sys
     if "--now" in sys.argv:
         jalanin_satu_post()
+        print("SELESAI --now, exit, tidak lanjut while True (biar GitHub Actions tidak nyangkut).")
+        raise SystemExit(0)
     udah = set()
     while True:
         sekarang = datetime.now(WITA)
@@ -274,3 +277,4 @@ if __name__ == "__main__":
             jalanin_satu_post()
             udah.add(kunci)
         time.sleep(30)
+
